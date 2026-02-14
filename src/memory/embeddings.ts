@@ -105,7 +105,10 @@ async function createLocalEmbeddingProvider(
     }
     if (!embeddingModel) {
       const resolved = await resolveModelFile(modelPath, modelCacheDir || undefined);
-      embeddingModel = await llama.loadModel({ modelPath: resolved });
+      embeddingModel = await llama.loadModel({
+        modelPath: resolved,
+        gpuLayers: 0,
+      });
     }
     if (!embeddingContext) {
       embeddingContext = await embeddingModel.createEmbeddingContext();

@@ -14,7 +14,7 @@ declare module "node-llama-cpp" {
   };
 
   export type Llama = {
-    loadModel: (params: { modelPath: string }) => Promise<LlamaModel>;
+    loadModel: (params: { modelPath: string; gpuLayers?: number }) => Promise<LlamaModel>;
   };
 
   export function getLlama(params: { logLevel: LlamaLogLevel }): Promise<Llama>;
